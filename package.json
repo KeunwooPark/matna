@@ -10,7 +10,8 @@
     "db:up": "docker compose up -d db",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "node --env-file=.env.local node_modules/drizzle-kit/bin.cjs migrate",
-    "vercel-build": "node scripts/migrate.mjs && next build"
+    "vercel-build": "node scripts/migrate.mjs && next build",
+    "prepare": "git config core.hooksPath .githooks"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

@@ -1,0 +1,37 @@
+#!/bin/sh
+# Run the checks that the pre-commit hook does not run, such as the build and
+# the typecheck. No remote check repeats these commands, so
+# `git push --no-verify` skips them completely.
+#
+# Replace the command below with the project's own command. Until then, this
+# hook prints a warning, so that a push does not look checked.
+set -e
+
+# Git writes one line for each ref: <local ref> <local sha> <remote ref> <remote sha>.
+input=$(cat)
+printf '%s\n' "$input" | sh .githooks/check-push
+
+# Check only a push that sends a new commit to a branch. A deletion, a tag, a
+# claim ref and a new branch at a commit that origin has carry no new code.
+zero=0000000000000000000000000000000000000000
+new_code=no
+while read -r _local_ref local_sha remote_ref _remote_sha; do
+  case "$remote_ref" in refs/heads/*) ;; *) continue ;; esac
+  [ -n "$local_sha" ] && [ "$local_sha" != "$zero" ] || continue
+  if [ -n "$(git rev-list -n 1 "$local_sha" --not --remotes=origin)" ]; then
+    new_code=yes
+  fi
+done <<EOF
+$input
+EOF
+[ "$new_code" = yes ] || exit 0
+
+sh .githooks/check-hooks
+
+CHECK_CMD="npx next typegen && npx tsc --noEmit"
+
+if [ -z "$CHECK_CMD" ]; then
+  echo "pre-push: WARNING: no check command is set in .githooks/pre-push." >&2
+  exit 0
+fi
+sh -c "$CHECK_CMD"
