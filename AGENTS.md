@@ -594,3 +594,13 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+<!-- cluedoc:start -->
+## Documentation (Cluedoc)
+
+This repository keeps visual "papers" in `.cluedoc/`, one paper for each feature.
+After you finish a set of code changes, update each affected paper with the
+**cluedoc** skill. Update the parent paper, the paper itself and its child papers.
+Thus the papers stay in sync with the code. For a question about how the system
+works, read these papers. Then add a short Reading Guide to the answer.
+<!-- cluedoc:end -->
