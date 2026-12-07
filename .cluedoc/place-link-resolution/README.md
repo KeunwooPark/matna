@@ -14,11 +14,14 @@ flowchart LR
     IN["Pasted text<br/>share text + link"] --> X[Find the link]
     X --> PV{Which provider?}
     PV -- none --> ERR[Error message]
-    PV -- Naver / Kakao / Google --> F[Follow redirects<br/>on the allowlist]
+    PV -- Naver / Kakao --> F[Follow redirects<br/>on the allowlist]
+    PV -- Google --> FG[Follow redirects<br/>on the allowlist]
     PV -- CatchTable --> CT[Read the shop from the link]
-    F --> ID[Place ID or name]
+    F --> ID[Place ID]
     ID --> OG[Read title and image]
     OG --> OUT
+    FG --> GN[Name and position from the link]
+    GN --> OUT
     CT --> OUT["Place:<br/>provider, frame URL,<br/>open URL, title, thumbnail"]
 ```
 
@@ -59,7 +62,7 @@ The resolver does these steps for each pasted text:
 2. Find the provider from the host name of the link. If no provider matches, stop with an error.
 3. Follow the redirects of the link until the resolver can read a place ID or a name from the URL.
 4. Make the frame URL and the open URL from the place ID.
-5. Read the Open Graph title and image of the place page.
+5. For Naver and Kakao, read the Open Graph title and image of the place page. A Google place has no thumbnail.
 6. Choose the title from the best source that has a value.
 
 ```mermaid

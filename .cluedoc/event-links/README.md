@@ -7,6 +7,7 @@ sources:
   - src/db/schema.ts            # the event record
   - src/app/e/[id]/host/page.tsx
   - src/components/copy-link.tsx
+  - src/app/analytics.tsx        # removes the host token before analytics
 ---
 
 # Events and Secret Links
@@ -76,6 +77,8 @@ flowchart LR
     T -- no --> X
     T -- yes --> D[Change the data]
 ```
+
+The host token must stay out of other services. So the app removes the host token from each address that it sends to analytics.
 
 Participant actions use a different check. They need the event ID and a participant cookie, but not the host token. [Participants and Votes](../voting/README.md) describes that check.
 

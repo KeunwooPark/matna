@@ -64,9 +64,9 @@ flowchart LR
     A2 -.->|frame A is still loaded| Fast[Shows at once]
 ```
 
-The frame has a sandbox. The map page cannot move the whole app to a different address. The sandbox still lets the map page open its own app on a phone.
+The frame has a sandbox. The map page cannot move the whole app to a different address. The sandbox lets Naver, Kakao and Google pages open their app on a phone. A CatchTable frame cannot open its app, so the person uses the "Open in app" link.
 
-While a frame loads, the viewer shows a hint with the "Open in app" link. A person can use that link if a provider blocks the frame.
+While a frame loads, the viewer shows a hint. If the frame does not load in eight seconds, the hint adds an "Open in app" link. A person can use that link if a provider blocks the frame.
 
 ### Dialogs and sheets
 
