@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { APP_NAME, OG_IMAGE, TAGLINE } from "@/lib/site";
+import { APP_NAME, BUSINESS, OG_IMAGE, TAGLINE } from "@/lib/site";
 import { AppLogo } from "@/components/app-logo";
 import { CreateEventForm } from "./create-event-form";
 import { HowItWorks } from "./how-it-works";
@@ -40,11 +40,24 @@ export default function Home() {
         <hr className="border-line" />
         <HowItWorks />
       </div>
-      <footer className="text-center text-xs text-muted">
-        © 2026 Keunwoo Park ·{" "}
-        <a href="https://github.com/KeunwooPark/matna" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
-          GitHub
-        </a>
+      <footer className="flex flex-col gap-2 text-center text-xs text-muted">
+        <p className="flex flex-wrap justify-center gap-x-3 gap-y-1">
+          <span>상호: {BUSINESS.name}</span>
+          <span>대표: {BUSINESS.representative}</span>
+          <span>사업자등록번호: {BUSINESS.registrationNumber}</span>
+          <span>
+            이메일:{" "}
+            <a href={`mailto:${BUSINESS.email}`} className="underline underline-offset-2">
+              {BUSINESS.email}
+            </a>
+          </span>
+        </p>
+        <p>
+          © 2026 {BUSINESS.name} ·{" "}
+          <a href="https://github.com/KeunwooPark/matna" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+            GitHub
+          </a>
+        </p>
       </footer>
     </main>
   );

@@ -13,3 +13,11 @@ export const OG_IMAGE = {
 
 /** One-line pitch, shared by the default description and the home page. */
 export const TAGLINE = "어디서 만날까? 모임 장소 후보를 모아 같이 골라요.";
+
+/** The business information that the home page footer shows. Korean law asks a business site to show it. */
+export const BUSINESS = {
+  name: "컨텍스트머신",
+  representative: "박근우",
+  registrationNumber: "512-36-01175",
+  email: "keunwoopark.524@gmail.com",
+};
