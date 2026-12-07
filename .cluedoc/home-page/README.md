@@ -35,7 +35,7 @@ flowchart TB
 
 ## Abstract
 
-The home page is the entry point for a new host. It creates events, lists the recent events of this browser and explains the app in three steps. Share previews give each event link a good preview in KakaoTalk and other chat apps.
+The home page is the entry point for a new host. It creates events, lists the recent events of this browser and explains the app in three steps. Its footer shows the business information of the operator. Share previews give each event link a good preview in KakaoTalk and other chat apps.
 
 ## Introduction
 
@@ -80,6 +80,17 @@ The event page builds its preview from the event data:
 Next.js streams metadata to most clients. But many link scrapers read only the first HTML. A list of scraper names in the Next.js configuration makes the server put the metadata in the head for them. The list adds the scrapers of KakaoTalk, Daum and Telegram to the default list.
 
 Do not add the bare words "Kakao" or "naver" to that list. The in-app browsers of real users have these words in their user agent.
+
+### Business information
+
+The footer of the home page shows the business information of the operator in Korean:
+
+```
+상호: 컨텍스트머신  대표: 박근우  사업자등록번호: 512-36-01175  이메일: ...
+© 2026 컨텍스트머신 · GitHub
+```
+
+The items wrap on a narrow screen. The email opens a new message in the mail app. One shared record in the code holds the four values. To change a value, change it in that record only.
 
 ### Search engines
 
