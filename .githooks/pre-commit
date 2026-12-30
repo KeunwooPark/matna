@@ -17,7 +17,7 @@ if [ -d .githooks/tests ]; then
 fi
 
 LINT_CMD="npm run lint"
-TEST_CMD=""   # For example: pnpm test
+TEST_CMD="npm test"
 
 if [ -z "$LINT_CMD" ] || [ -z "$TEST_CMD" ]; then
   echo "pre-commit: WARNING: no lint or test command is set in .githooks/pre-commit." >&2

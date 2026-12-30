@@ -59,6 +59,7 @@ The app runs on Vercel with a hosted Postgres database. A local copy runs Postgr
 - [Events and Secret Links](../event-links/README.md) — the event record and its secrets.
 - [Place Candidate List](../place-candidates/README.md) — the place record, with soft delete and position.
 - [Participants and Votes](../voting/README.md) — the participant and vote records.
+- [Private API](../private-api/README.md) — the totals that an internal service reads.
 
 ## Description
 
@@ -94,10 +95,11 @@ The migration script runs only for a production deploy, or when a person asks fo
 
 ### Environment
 
-The app needs two settings:
+The app needs the first two of these settings. The third one is optional:
 
 - the connection string of the database;
-- the public origin of the site, which the build uses for share images, the canonical address, the sitemap and the robots file.
+- the public origin of the site, which the build uses for share images, the canonical address, the sitemap and the robots file. The [private API](../private-api/README.md) also uses it as the audience of a token;
+- the list of callers that can use the private API. Without it, the private API refuses every caller.
 
 Production runs in the Singapore region of Vercel, near the users in Korea.
 

@@ -53,16 +53,18 @@ The top-level features of the app:
 - [Place Viewer](./place-viewer/README.md) — the participant page, with a strip of cards and the map page of the open place.
 - [Home Page and Share Previews](./home-page/README.md) — the landing page, the list of recent events and the link previews in chat apps.
 - [Storage and Deployment](./storage-and-deployment/README.md) — the database, the schema migrations and the production deployment.
+- [Private API](./private-api/README.md) — how a trusted internal service reads the number of created meetings.
 
 ## Description
 
-The app has three pages and one data endpoint. Each page uses a different part of the feature tree.
+The app has three pages, one data endpoint and a private API. Each page uses a different part of the feature tree.
 
 ```
 /                       Home page: create an event, see recent events
 /e/{event}              Participant page: view places, vote, add places
 /e/{event}/host?t=...   Host page: edit places, see results, set permissions
 /e/{event}/tally        Data endpoint: the current votes, as JSON
+/api/internal/v1/...    Private API: totals for a trusted internal service
 ```
 
 The life of one event follows these steps:
