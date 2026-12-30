@@ -25,6 +25,8 @@ The resolver (`src/lib/resolve.ts`) follows short-link redirects, extracts the p
 
 **Share previews.** KakaoTalk and other link scrapers need Open Graph tags in the initial `<head>`, but Next.js streams metadata to most user agents. `next.config.ts` adds the KakaoTalk, Daum and Telegram scrapers to `htmlLimitedBots` so they get the tags.
 
+**Private API.** Internal services read totals from `/api/internal/v1/`. Each request needs a Google ID token in `Authorization: Bearer <token>`. The audience of the token is `SITE_URL`, and `INTERNAL_API_CALLERS` lists the allowed callers. The routes are `GET /health` and `GET /stats/meetings?days=30`.
+
 ## Stack
 
 - [Next.js](https://nextjs.org) 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4
@@ -39,6 +41,7 @@ src/app/            pages and server actions
   e/[id]/page.tsx   participant page
   e/[id]/host/      host page
   e/[id]/tally/     vote counts endpoint (polled)
+  api/internal/v1/  private API for internal services
 src/lib/            link resolver, places, votes, events
 src/db/schema.ts    database schema
 drizzle/            generated SQL migrations
@@ -59,6 +62,8 @@ npm run db:migrate
 npm run dev
 ```
 
+Run the tests with `npm test`.
+
 After changing `src/db/schema.ts`, run `npm run db:generate` and then `npm run db:migrate`, and commit the new file in `drizzle/`.
 
 ## Deploying your own
@@ -66,7 +71,8 @@ After changing `src/db/schema.ts`, run `npm run db:generate` and then `npm run d
 Any Node host with Postgres works. Set these environment variables:
 
 - `DATABASE_URL`: the Postgres connection string. Pooled connections (Neon, Supabase) are fine.
-- `SITE_URL`: the public origin, such as `https://example.com`. Used for share-image URLs, the canonical URL, the sitemap and `robots.txt`. It's needed at build time.
+- `SITE_URL`: the public origin, such as `https://example.com`. Used for share-image URLs, the canonical URL, the sitemap and `robots.txt`. It's needed at build time and at run time.
+- `INTERNAL_API_CALLERS` (optional): the Google account IDs (`sub`) that can call the private API, separated by commas. Without it, the private API refuses every caller.
 
 On Vercel, the `vercel-build` script applies pending migrations before building production deployments. Elsewhere, run `MIGRATE=1 node scripts/migrate.mjs` before `npm run build`.
 
