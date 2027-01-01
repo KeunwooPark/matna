@@ -61,9 +61,9 @@ The server does these checks in this order:
 flowchart TB
     A[Pasted text] --> E{Empty?}
     E -- yes --> X[Error]
-    E -- no --> M{30 live places already?}
+    E -- no --> M{100 live places already?}
     M -- yes --> X
-    M -- no --> G{Participant with 10 live places?}
+    M -- no --> G{Participant with 50 live places?}
     G -- yes --> X
     G -- no --> R[Resolve the link]
     R --> D{Same frame URL already live?}
@@ -83,7 +83,7 @@ This design gives three results:
 - The host can restore any deleted place from a list on the host page.
 - Other participants see who removed the place that they had open, for ten minutes after the delete.
 
-A restore checks the same limits as an add. It fails if the list has 30 live places or if an equal place is live again.
+A restore checks the same limits as an add. It fails if the list has 100 live places or if an equal place is live again.
 
 ### Order
 
