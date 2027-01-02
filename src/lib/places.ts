@@ -5,9 +5,9 @@ import { db, places } from "@/db";
 import { participants } from "@/db/schema";
 import { ResolveError, resolvePlace } from "./resolve";
 
-export const MAX_PLACES = 30;
+export const MAX_PLACES = 100;
 /** How many live places one participant may have added. The host has no cap of its own. */
-export const MAX_PLACES_PER_GUEST = 10;
+export const MAX_PLACES_PER_GUEST = 50;
 
 export type InsertResult = { id: string; error?: undefined } | { error: string };
 
